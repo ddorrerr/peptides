@@ -518,6 +518,7 @@ html:not(.reel) .lead{min-height:var(--ch)}
 .display .piece:active{cursor:grabbing}
 .display .piece>*{pointer-events:none}
 .display .piece:focus-visible{outline:2px solid var(--iris)}
+.display .pouch:focus-visible{clip-path:none!important;border-radius:5.5%/3.78%}
 .display .pouch{width:31%;left:17%;z-index:1;aspect-ratio:110/160;perspective:1400px}
 .display .foilB{left:83%}
 .obpouches .pouch{width:43%;top:43%;left:24%}
@@ -1361,6 +1362,8 @@ canvas.onkeydown=e=>{
 ;(()=>{
 // The meshes use the artwork proportions. Each sachet has its own front and back,
 // a crimped perimeter, two tear notches and a softly bowed foil centre.
+// Keep the computed shape across the two views. Each WebGL context owns its buffers.
+let pouchGeometry
 function models(canvas,stage){
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'})
  if(!gl)return null
@@ -1399,7 +1402,13 @@ function models(canvas,stage){
  out vec4 color;
  void main(){
   vec3 n=normalize(N);
-  vec3 paper=texture(art,uv).rgb;
+  // Keep the edge of the photographed background outside the curved silhouette.
+  vec2 printUV=uv;
+  if(foil>.5){
+   vec2 border=min(uv,1.-uv)*vec2(1.,16./11.);
+   printUV+=sign(.5-uv)*vec2(.009,.0068)*(1.-smoothstep(vec2(.0),vec2(.061),border));
+  }
+  vec3 paper=texture(art,printUV,foil*-.28).rgb;
   vec3 view=normalize(vec3(-P.xy,7.04-P.z));
   vec3 ray=reflect(-view,n);
   float key=max(0.,dot(n,normalize(vec3(-.46,.68,1.))));
@@ -1408,13 +1417,37 @@ function models(canvas,stage){
   float side=pow(1.-clamp(dot(n,view),0.,1.),3.);
   float lip=1.-smoothstep(.0006,.0042,min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y)));
   if(foil>.5){
-   float edge=min(min(uv.x,1.-uv.x),1.45*min(uv.y,1.-uv.y));
-   float rim=1.-smoothstep(.048,.145,edge);
-   float stripe=exp(-pow(abs((ray.x+.365)*6.),2.));
-   float fill=exp(-pow(abs((ray.x-.63)*7.),2.));
-   float seam=sin(edge*1240.)*(1.-smoothstep(.032,.062,edge));
-   light+=.012*seam+.017*sheen-.041*lip;
-   paper=paper*light+vec3(.95,.97,1.)*(.015+rim*.085)*(stripe+.76*fill+.68*side+.18*sheen);
+   // Broad studio reflections on satin foil. The printed sticker is matte.
+   vec2 pt=(uv-vec2(.5,.4915))*vec2(1.,16./11.);
+   vec2 label=abs(pt)-vec2(.236,.463);
+   float gap=length(max(label,0.))+min(max(label.x,label.y),0.)-.036;
+   float exposed=smoothstep(-.002,.005,gap);
+   vec2 inset=abs((uv-.5)*vec2(1.,16./11.))-vec2(.401,.62827);
+   float edge=.099-(length(max(inset,0.))+min(max(inset.x,inset.y),0.));
+   float sealed=1.-smoothstep(.054,.073,edge);
+   float panel=1.-smoothstep(.01,.46,abs(ray.x+.23*ray.y+.45));
+   float bounce=1.-smoothstep(.03,.37,abs(ray.x-.16*ray.y-.72));
+   float flag=1.-smoothstep(.0,.42,abs(ray.x+.2*ray.y-.31));
+   float low=1.-smoothstep(.02,.46,abs(ray.y-.19*ray.x+.45));
+   float visible=smoothstep(-.8,.36,ray.z);
+   float silk=(panel*.49+bounce*.38+.20*sheen)*visible;
+   vec3 metal=paper*vec3(.86,.874,.899);
+   metal+=vec3(.113,.108,.104)*key+.026*P.y;
+   metal-=vec3(.069,.066,.054)*(flag+.41*low)*visible;
+   metal-=vec3(.021)*sealed+vec3(.067)*lip;
+   metal=mix(metal,vec3(1.016,1.02,1.024),silk*(1.-.56*sealed)+.24*side);
+   // The edge of the heat seal picks up a thin soft highlight as the foil turns.
+   float shoulder=smoothstep(.049,.083,edge)*(1.-smoothstep(.094,.20,edge));
+   float card=1.-smoothstep(.00,.19,abs(ray.x+.21*ray.y+.058));
+   float upper=1.-smoothstep(.00,.28,abs(ray.y+.22*ray.x-.54));
+   float glint=(.072*card+.06*upper)*shoulder*visible;
+   float line=smoothstep(.053,.060,edge)*(1.-smoothstep(.060,.070,edge));
+   metal+=vec3(.98,.99,1.)*(glint+line*.043);
+   metal-=vec3(.028)*(1.-smoothstep(.0,.006,abs(edge-.053)));
+   float contact=1.-smoothstep(0.,.012,abs(gap-.001));
+   metal-=vec3(.03)*contact;
+   vec3 printColor=paper*(.884+.131*key+.022*P.y)+.005*sheen;
+   paper=mix(printColor,metal,exposed);
   }else{
    paper*=light-.046*lip;
    paper+=vec3(.016*sheen+.044*side+.022*lip*key);
@@ -1444,11 +1477,13 @@ function models(canvas,stage){
   gl.generateMipmap(gl.TEXTURE_2D)
   return tx
  }
- function mesh(nx,ny,point){
+ function mesh(cols,rows,point,contour){
+  const nx=cols.length-1,ny=rows.length-1
   const vertices=[],triangles=[]
   // U moves to the right on each printed face, V goes down.
   for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
-   const u=i/nx,v=j/ny,p=point(u,v),d=.0003
+   const [u,v]=contour?contour(cols[i],rows[j]):[cols[i],rows[j]]
+   const p=point(u,v),d=.00018
    const ax=point(u-d,v),bx=point(u+d,v),ay=point(u,v-d),by=point(u,v+d)
    const [a,b,c]=bx.map((x,i)=>x-ax[i]),[l,m,n]=by.map((x,i)=>x-ay[i])
    const X=m*c-n*b,Y=n*a-l*c,Z=l*b-m*a,r=1/(Math.hypot(X,Y,Z)||1)
@@ -1456,16 +1491,19 @@ function models(canvas,stage){
    vertices.push(...p,X*r,Y*r,Z*r,u,v)
    if(i&&j)triangles.push(k-nx-2,k-1,k,k,k-nx-1,k-nx-2)
   }
+  return {vertices:new Float32Array(vertices),triangles:new Uint16Array(triangles)}
+ }
+ function upload({vertices,triangles}){
   const vao=gl.createVertexArray()
   gl.bindVertexArray(vao)
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW)
+  gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW)
   for(const [index,dim,offset] of [[0,3,0],[1,3,12],[2,2,24]]){
    gl.enableVertexAttribArray(index)
    gl.vertexAttribPointer(index,dim,gl.FLOAT,false,32,offset)
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(triangles),gl.STATIC_DRAW)
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,triangles,gl.STATIC_DRAW)
   gl.bindVertexArray(null)
   return {vao,count:triangles.length}
  }
@@ -1477,28 +1515,75 @@ function models(canvas,stage){
   ['left',(u,v)=>[-.5,(.5-v)*a,(u-.5)*d]],
   ['top',(u,v)=>[u-.5,a/2,(v-.5)*d]],
   [null,(u,v)=>[u-.5,-a/2,(.5-v)*d]]
- ].map(([name,fn])=>({...mesh(1,1,fn),tex:texture(name)})):null
+ ].map(([name,fn])=>({...upload(mesh([0,1],[0,1],fn)),tex:texture(name)})):null
+ // Concentrate vertices in the curved corners, the seal and the two tear cuts.
+ // The printed centre stays on a wider grid. Both faces meet on one contour.
+ function samples(span){
+  const edge=[0,.0009,.0026,.006,.010]
+  function to(end,n){
+   const start=edge[edge.length-1]
+   for(let k=1;k<=n;k++)edge.push(start+(end-start)*k/n)
+  }
+  to(.055,11);to(.092,8);to(.13,4)
+  if(span>1){to(.174,14);to(.24,6)}
+  else to(.24,10)
+  to(span*.5,Math.ceil((span*.5-.24)/.020))
+  return edge.concat(edge.slice(0,-1).reverse().map(d=>span-d)).map(d=>d/span)
+ }
+ const radius=.055,aspect=16/11
+ function tear(v){
+  const a=(v-.1045)*aspect
+  return .021*(1-ease(.0001,.0195,Math.abs(a)))
+ }
+ function outline(u,v){
+  const x=u-.5,y=(v-.5)*aspect
+  const dx=.5-Math.abs(x),dy=aspect/2-Math.abs(y)
+  if(dx<radius&&dy<radius){
+   // A quarter-circle with a horizontal tangent at its top and a vertical one at its side.
+   const a=1-dx/radius,b=1-dy/radius
+   const px=.5-radius+radius*a*Math.sqrt(1-.5*b*b)
+   const py=aspect/2-radius+radius*b*Math.sqrt(1-.5*a*a)
+   return [.5+Math.sign(x)*px,.5+Math.sign(y)*py/aspect]
+  }
+  return [u-Math.sign(x)*tear(v)*(1-ease(0,.084,dx)),v]
+ }
  function pouchFace(side){
+  // Smoothly inflate the film inward from a narrow, flat heat seal.
+  function shoulder(d){
+   const t=Math.max(0,d-.060)/.071
+   return t*t/(1+t*t)
+  }
+  function gather(s,q){
+   return q*(1-q)*(.0065*Math.sin(17*s+2.4*q)+.0038*Math.sin(26*s-2*q+1.6))
+  }
+  // Small diagonal pulls at the ends of the seal taper into the flat label area.
+  function tuck(dx,dy){
+   const t=dx+dy
+   const s=(dy-dx*(1.06+.11*Math.sin(t*11)))/(.012+.075*t)
+   return .0057*Math.exp(-s*s-((t-.235)**2)/.012)
+  }
   return (u,v)=>{
-   const x=(u-.5)*side,y=(.5-v)*16/11
-   const dx=.5-Math.abs(x),dy=8/11-Math.abs(y)
-   const border=Math.min(dx,dy)
-   const curve=Math.max(0,.053-dy)
-   const corner=.053-Math.sqrt(Math.max(0,.053**2-curve**2))
-   const notch=Math.max(0,.021-Math.abs(v-.105)*1.42)
-   const seal=ease(.035,.145,dx)*ease(.035,.138,dy)
-   const seam=Math.exp(-(((border-.049)/.009)**2))
-   const pillow=(.019+.028*(1-3.77*x*x)*(1-1.81*y*y))*seal
-   const crinkle=.0026*Math.sin(88*y+5*Math.cos(26*x))+.0018*Math.sin(53*x+13*y)
-   const fold=seal*(1-seal)*3.6*crinkle
-   const wave=.006*Math.sin(x*4.8+y*3.5)+.004*Math.sin(y*9)*x
-   const z=side*(.0009+.0012*seam+pillow+fold)*ease(0,.012,border)+wave
-   return [x-2*x*(corner+notch)*(1-ease(0,.105,dx)),y,z]
+   const x=(u-.5)*side,y=(.5-v)*aspect
+   const dx=.5-Math.abs(x),dy=aspect/2-Math.abs(y)
+   const edge=dx<radius&&dy<radius
+    ? radius-Math.hypot(radius-dx,radius-dy)
+    : Math.min(dx-tear(v),dy)
+   const rim=.00145*Math.sqrt(Math.max(0,1-clamp(1-edge/.0032)**2))
+   const a=shoulder(dx),b=shoulder(dy)
+   const cushion=a*b*(.030+.019*(1-4*x*x)*(1-1.87*y*y))
+   const relief=b*gather(y+.64*x,a)+a*gather(x-.72*y,b)
+   const crease=a*b*tuck(dx,dy)
+   const bow=.010*(1-4*x*x)+.013*x*y+.003*Math.sin(4.9*y+3.1*x)
+   return [x,y,bow+side*(rim+cushion+relief-crease)]
   }
  }
  const all=[box]
  if(stage.querySelector('.pouch')){
-  const faces=[mesh(76,112,pouchFace(1)),mesh(76,112,pouchFace(-1))]
+  if(!pouchGeometry){
+   const cols=samples(1),rows=samples(aspect)
+   pouchGeometry=[1,-1].map(side=>mesh(cols,rows,pouchFace(side),outline))
+  }
+  const faces=pouchGeometry.map(upload)
   for(const label of ['A','B'])all.push(faces.map((part,i)=>({...part,tex:texture((i?'sachet':'pouch')+label)})))
  }
  gl.enable(gl.DEPTH_TEST)
