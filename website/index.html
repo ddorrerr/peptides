@@ -110,7 +110,8 @@ button .plus{transition:transform .45s var(--ease)}
 .packshot{width:100%;position:relative;aspect-ratio:1.27;margin:auto}
 .solobox{position:relative;aspect-ratio:115/165;container-type:inline-size}
 .obpersp{position:absolute;inset:0}
-.obcube{width:100%;height:100%;position:absolute;inset:0;perspective:600cqw;perspective-origin:50% 42%;--orbit:rotateX(-13deg) rotateY(-22deg)}
+.obcube{width:100%;height:100%;position:absolute;inset:0;perspective:600cqw;perspective-origin:50% 42%}
+.carton{--orbit:rotateX(-13deg) rotateY(-22deg)}
 .obface{position:absolute;inset:0;background:var(--paper);-webkit-backface-visibility:hidden;backface-visibility:hidden;outline:1px solid transparent}
 .obface img{display:block;width:100%;height:100%;pointer-events:none}
 .f-front{transform:var(--orbit) translateZ(8.255cqw)}
@@ -434,7 +435,7 @@ html:not(.reel) .act{padding-block:var(--section)}
 @media(min-width:1400px) and (min-aspect-ratio:2/1){.duet{width:min(48vw,73svh)}}
 
 /* The name, the barrier and the product share a single mark. */
-.reel #sequence{height:calc(var(--ch)*5.03)}
+.reel #sequence{height:calc(var(--ch)*7.04)}
 .reel .spark .plus{visibility:hidden}
 .layer img{will-change:transform}
 @media(hover:hover) and (pointer:fine){
@@ -456,6 +457,19 @@ html:not(.reel) #stage{display:flex;flex-direction:column}
 html:not(.reel) #stage>*{flex:none}
 html:not(.reel) #tips-in-use{order:3;margin-top:0;padding-block:4svh 0}
 html:not(.reel) #microtips{order:4}
+html:not(.reel) #copper{order:5}
+#copper .copper-name{white-space:nowrap}
+.byline p{text-wrap:balance}
+@media(max-width:760px),(max-aspect-ratio:4/5) and (max-width:1050px){
+ .byline p{max-width:min(94%,38ch)}
+ .reel #copper{padding-block:2svh;gap:2.4svh}
+ .reel #copper .subject{width:min(90%,38svh,450px);margin:0 auto}
+ .reel #copper .words p{max-width:42ch}
+}
+@media(max-height:710px) and (max-width:760px){
+ .reel #copper .subject{width:min(86%,34svh)}
+ .reel #stage .act .words .plink{margin-top:.75rem}
+}
 html:not(.reel) .lead{min-height:var(--ch)}
 #microtips h2{font-variant-numeric:lining-nums}
 @media(max-width:760px),(max-aspect-ratio:4/5) and (max-width:1050px){
@@ -510,6 +524,10 @@ html:not(.reel) .lead{min-height:var(--ch)}
 #gel-toggle{overflow:visible;isolation:isolate;cursor:grab}
 #gel-toggle:active{cursor:grabbing}
 #gel-toggle:focus-visible{outline-offset:5px}
+#gel-toggle{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#gel-toggle:active{opacity:1}
+.reel #copper #gel-toggle{position:static}
+.reel #gel-stack{inset:0;width:100%;height:100%}
 /* The artwork and hit targets share a coordinate system in both renderers. */
 .display{position:relative;isolation:isolate;user-select:none;-webkit-user-select:none}
 .display canvas{position:absolute;left:-8%;top:-12%;width:116%;height:124%;display:block;pointer-events:none}
@@ -608,7 +626,7 @@ html:not(.reel) .lead{min-height:var(--ch)}
   </div>
   <div class="byline">
   <h1><span>Peptides</span> <i>on</i> <span>Peptides</span><a href="#why" class="spark" aria-label="Why put peptides in a patch?"><svg viewBox="-0.5 -0.5 1 1" class="plus" aria-hidden="true"><path fill="currentColor" d="M -0.13039 -0.5L 0.13002 -0.5L 0.13002 -0.13039L 0.5 -0.13039L 0.5 0.13039L 0.13002 0.13039L 0.13002 0.5L -0.13039 0.5L -0.13039 0.13039L -0.5 0.13039L -0.5 -0.13039L -0.13039 -0.13039L -0.13039 -0.5Z"/></svg></a></h1>
-  <p>Two patches for fine lines under your eyes or along your smile lines.</p>
+  <p>Two patches, one on top of the other,<br> for fine lines under your eyes or along your smile lines.</p>
   </div>
   <a href="#why" class="descend" aria-label="Explore how the patches work"><svg class="go" viewBox="0 0 28 28" aria-hidden="true" fill="none"><path d="M3 14H24M15 5l9 9-9 9" stroke="currentColor" stroke-width="1.6"/></svg></a>
  </section>
@@ -623,18 +641,18 @@ html:not(.reel) .lead{min-height:var(--ch)}
  <canvas id="tide" aria-hidden="true"></canvas>
  <section class="act beat" id="microtips">
  <div class="subject"><img draggable="false" data-art="film" width="1800" height="1800" alt="A thin, clear patch with rows of microtips."></div>
- <div class="words"><div class="step pairline"><span>01 &nbsp; Microtip patch</span><a class="returnpair" href="#read"><svg class="go" viewBox="0 0 28 28" aria-hidden="true" fill="none"><path d="M3 14H24M15 5l9 9-9 9" stroke="currentColor" stroke-width="1.6"/></svg>Both patches</a></div><h2>1,300 microtips<br> per pair</h2>
- <p>Each patch has 650 dissolving microtips. Place one patch under each eye or one along each smile line.</p>
+ <div class="words"><div class="step pairline"><span>Step 01 &nbsp; Microtip patch</span><a class="returnpair" href="#read"><svg class="go" viewBox="0 0 28 28" aria-hidden="true" fill="none"><path d="M3 14H24M15 5l9 9-9 9" stroke="currentColor" stroke-width="1.6"/></svg>Both patches</a></div><h2>1,300 microtips<br> per pair</h2>
+ <p>Each patch has 650 dissolving microtips. Place one under each eye or along each smile line, with the tips against your skin.</p>
  <a class="plink" href="#science">How microtips work <svg class="go" viewBox="0 0 28 28" aria-hidden="true" fill="none"><path d="M3 14H24M15 5l9 9-9 9" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+ </section>
+ <section class="act beat" id="copper">
+ <button type="button" id="gel-toggle" class="subject" aria-label="Lift the gel patch to reveal the microtip patch" aria-pressed="false"><canvas aria-hidden="true" id="gel-stack"></canvas></button>
+ <div class="words"><div class="step pairline"><span>Step 02 &nbsp; Copper peptide gel patch</span></div><h2>Even our patches wear patches.</h2>
+ <p>Cover each microtip patch with a gel patch to keep it in place as it dissolves. The gel contains <span class="copper-name">GHK-Cu</span>, a copper peptide, plus glycerin and sodium hyaluronate to hydrate your skin.</p>
+ <a class="plink" href="#peptides">Explore the peptides <svg class="go" viewBox="0 0 28 28" aria-hidden="true" fill="none"><path d="M3 14H24M15 5l9 9-9 9" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
  </section>
  </div>
 </div>
-<section class="act" id="copper">
- <button type="button" id="gel-toggle" class="subject" aria-label="Lift the gel patch to reveal the microtip patch" aria-pressed="false"><canvas aria-hidden="true" id="gel-stack"></canvas></button>
- <div class="words"><div class="step pairline"><span>02 &nbsp; Copper peptide gel</span></div><h2>Even our patches wear patches.</h2>
- <p>The gel patch holds the microtip patch in place as it dissolves. It contains GHK-Cu, a copper peptide, plus glycerin and sodium hyaluronate to hydrate your skin.</p>
- <a class="plink" href="#peptides">Explore the peptides <svg class="go" viewBox="0 0 28 28" aria-hidden="true" fill="none"><path d="M3 14H24M15 5l9 9-9 9" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-</section>
 <section class="kit" id="box">
  <div class="display packshot"><canvas aria-hidden="true"></canvas><div class="piece carton" role="button" tabindex="0" aria-label="Enlarge or reduce the Peptides on Peptides box. Drag or use arrow keys to rotate." aria-pressed="false"><div class="solobox"><div class="obpersp"><div class="obcube" aria-hidden="true"><div class="obface f-front"><img draggable="false" data-art="front" width="1281" height="1839" class="" alt=""></div><div class="obface f-steps"><img draggable="false" data-art="steps" width="204" height="1831" class="" alt=""></div><div class="obface f-back"><img draggable="false" data-art="back" width="1748" height="2512" class="" alt=""></div><div class="obface f-left"><img draggable="false" data-art="left" width="194" height="1831" class="" alt=""></div><div class="obface f-top"><img draggable="false" data-art="top" width="1273" height="189" class="" alt=""></div><div class="obface f-bottom"></div></div></div></div></div><div class="piece pouch foilA" role="button" tabindex="0" aria-label="Enlarge or reduce the Step 01 pouch. Drag or use arrow keys to rotate." aria-pressed="false"><div class="foilside"><img draggable="false" data-art="pouchA" width="1076" height="1565" alt=""></div><div class="foilside verso"><img draggable="false" data-art="sachetA" width="1076" height="1565" alt=""></div></div><div class="piece pouch foilB" role="button" tabindex="0" aria-label="Enlarge or reduce the Step 02 pouch. Drag or use arrow keys to rotate." aria-pressed="false"><div class="foilside"><img draggable="false" data-art="pouchB" width="1076" height="1565" alt=""></div><div class="foilside verso"><img draggable="false" data-art="sachetB" width="1076" height="1565" alt=""></div></div></div>
  <div class="words"><h2>Peptides<br> <i>on</i> Peptides</h2>
@@ -768,81 +786,221 @@ const pointer={inside:false,x:0,y:0,tx:0,ty:0,f:0,until:0}
 const tipQuestion=$('#tips-in-use')
 const iris='#414da8',ink='#391f20'
 const hand=matchMedia('(hover:hover) and (pointer:fine)')
-// Composite both alpha silhouettes and their shadows on a single, padded surface.
-// Repaint only while the separation changes. No moving filter bounds in WebKit.
+// The two steps share one surface. Project the film along its long axis so the
+// same patch turns tips-down, then place the gel on the measured landing spot.
 const paintGel=(()=>{
  const button=$('#gel-toggle'),canvas=$('#gel-stack'),pen=canvas.getContext('2d')
  const images=['film','gel'].map(key=>{const img=new Image();img.onerror=()=>{img.onerror=null;img.src='media/'+key+'.webp'};img.src=visuals[key];return img})
- let stock=[],progress=0,target=0,manual=false,hover=false,open=false,id=0,prev=0,from=0,start=0
- function tile(img,w,color,blur,dx,dy){
-  const layer=document.createElement('canvas'),p=layer.getContext('2d')
-  const height=w*img.naturalHeight/img.naturalWidth,pad=Math.ceil(w*.24)
-  layer.width=Math.ceil(w+2*pad);layer.height=Math.ceil(height+2*pad)
+ let box,stock,decoded=false,prev=0,phase=-1,rest=1,progress=0,target=0,id=0,from=0,start=0
+ let manual=false,hover=false,open=false,grab=null,dragged=false
+ const PI=Math.PI,ratio=.74,roll=PI/20
+ // Work in longitudinal coordinates. Keep transparent padding on the texture
+ // and the shadow so a tilted edge never meets a moving filter boundary.
+ function makeSheet(size){
+  const flat=document.createElement('canvas'),bent=document.createElement('canvas')
+  flat.width=bent.width=Math.ceil(size*1.52)
+  flat.height=bent.height=Math.ceil(size*1.08)
+  const p=flat.getContext('2d')
+  p.translate(flat.width/2,flat.height/2);p.rotate(PI/4)
+  p.shadowColor='#55473536';p.shadowBlur=size*.048
+  p.shadowOffsetY=size*.016;p.shadowOffsetX=size*.008
   p.imageSmoothingQuality='high'
-  p.shadowColor=color;p.shadowBlur=blur*w;p.shadowOffsetX=dx*w;p.shadowOffsetY=dy*w
-  p.drawImage(img,pad,pad,w,height)
-  return {layer,height,w}
+  p.drawImage(images[0],-size/2,-size/2,size,size)
+  return {flat,bent,size}
+ }
+ // Bend the film across its width as it turns, then arc the long edge.
+ // Project back to front so the near lip occludes the far one edge-on.
+ function project(sheet,u){
+  const {flat,bent,size}=sheet
+  if(u===0||u===1)return flat
+  const p=bent.getContext('2d'),W=flat.width,H=flat.height
+  const bend=Math.sin(PI*u),face=Math.cos(PI*u),curl=bend*bend
+  if(!sheet.cross){
+   sheet.cross=document.createElement('canvas')
+   sheet.cross.width=W;sheet.cross.height=H
+  }
+  const q=sheet.cross.getContext('2d')
+  q.resetTransform();q.clearRect(0,0,W,H)
+  const depth=v=>v*face+curl*(1.15*(v+.015)**2-.034)
+  const step=Math.ceil(size/160)
+  let edge=0
+  for(let i=0;i<H;i+=step){
+   const v=(i-H/2)/size,n=Math.min(step,H-i)
+   const top=Math.round(H/2+depth(v)*size),bottom=Math.round(H/2+depth(v+n/size)*size)
+   if(top===bottom)continue
+   if(top>bottom)edge=bottom
+   q.setTransform(1,0,0,Math.sign(bottom-top),0,top)
+   q.drawImage(flat,0,i,W,n,0,0,W,Math.abs(bottom-top))
+  }
+  if(edge&&curl>.44){
+   q.resetTransform();q.globalCompositeOperation='source-atop'
+   q.globalAlpha=.4*curl;q.fillStyle='#7786ac';q.fillRect(0,edge,W,size*.006)
+   q.globalAlpha=1;q.globalCompositeOperation='source-over'
+  }
+  p.resetTransform();p.clearRect(0,0,W,H)
+  const spine=x=>size*bend*(.44*x*x-.058)
+  for(let i=0;i<W;i+=step){
+   const width=Math.min(step,W-i),a=(i-W*.5)/size,b=a+width/size
+   const y=spine(a),slope=(spine(b)-y)/width
+   p.setTransform(1,slope,0,1,0,y-i*slope)
+   p.drawImage(sheet.cross,i,0,width,H,i,0,width,H)
+  }
+  p.resetTransform();p.globalCompositeOperation='source-atop'
+  const light=p.createLinearGradient(0,0,W,0)
+  light.addColorStop(0,'#6674af');light.addColorStop(.52,'#ffffff');light.addColorStop(1,'#7e90c8')
+  p.globalAlpha=.26*bend;p.fillStyle=light;p.fillRect(0,0,W,H)
+  p.globalAlpha=1;p.globalCompositeOperation='source-over'
+  return bent
+ }
+ function makeGel(size){
+  const layer=document.createElement('canvas'),p=layer.getContext('2d')
+  const height=size*images[1].naturalHeight/images[1].naturalWidth,pad=Math.ceil(size*.24)
+  layer.width=Math.ceil(size+2*pad);layer.height=Math.ceil(height+2*pad)
+  p.imageSmoothingQuality='high'
+  p.shadowColor='#373e8236';p.shadowBlur=.055*size;p.shadowOffsetX=.038*size;p.shadowOffsetY=.064*size
+  p.drawImage(images[1],pad,pad,size,height)
+  return {layer,size,height}
  }
  function draw(){
-  if(!stock.length)return
-  const W=canvas.width/1.56,H=canvas.height/1.48,k=progress
+  if(!home||!box||!stock||active&&phase<3.54)return
+  const {x,y,W,H,scale}=box,{sheet,cover}=stock
+  const flight=active?ease(4.16,5.03,phase):1,turn=active?ease(4.21,4.98,phase):1
+  const arc=Math.sin(PI*flight),wide=active&&Math.abs(rec.x+.5*rec.s-x-W*.5)>w*.22
+  const endX=x+.54*W,endY=y+.20*H+.41*W
+  const centerX=active?lerp(rec.x+.5*rec.s,endX,flight)+(wide?0:-.062*W*arc):endX
+  const centerY=active?lerp(rec.y+.5*rec.s,endY,flight)-arc*Math.min(.105*h,.165*W):endY
+  const span=(active?lerp(rec.s,W*ratio,flight):W*ratio)/sheet.size
+  const side=project(sheet,turn)
   pen.resetTransform();pen.clearRect(0,0,canvas.width,canvas.height)
-  function compose(item,x,y,angle){
-   pen.setTransform(1,0,0,1,x+W*.28,y+H*.24)
-   pen.rotate(angle)
-   pen.drawImage(item.layer,-item.layer.width/2,-item.layer.height/2)
-  }
-  const [film,gel]=stock
-  compose(film,W*.5+film.w*.19*k,H*.25+film.height*(.5+.21*k),Math.PI)
-  compose(gel,W*(.5-.08*k),H*.2+gel.height*(.48-.25*k),k*Math.PI/36)
+  pen.globalAlpha=active?ease(3.54,3.87,phase):1
+  pen.setTransform(scale,0,0,scale,centerX*scale,centerY*scale)
+  pen.rotate(-PI/4+roll*turn+.37*arc)
+  pen.scale(span,turn===1?-span:span)
+  pen.drawImage(side,-side.width/2,-side.height/2)
+  pen.globalAlpha=1
+  if(active&&phase<=5.04)return
+  // Pass through the same separated pose used when lifting by hand. Settle
+  // more slowly over the film and reverse along the same path on scroll up.
+  const above=active?1-ease(5.04,5.395,phase):0
+  const k=active?lerp(1,progress,ease(5.31,5.735,phase)):progress
+  const lift=Math.min(.37*W,y+.2*H-24)
+  const gx=x+.5*W-Math.min(.135*W,Math.max(0,x-.04*W-19))*k
+  const gy=y+.20*H+.50*cover.height*W/cover.size-lift*k-(y+.68*W-lift)*above
+  pen.setTransform(scale,0,0,scale,gx*scale,gy*scale)
+  pen.rotate(.085*k-.21*above)
+  const zoom=W/cover.size*(1+.028*k+.017*above)
+  pen.scale(zoom,zoom*(1-.11*above))
+  pen.globalAlpha=active?ease(5.04,5.28,phase):1
+  pen.drawImage(cover.layer,-cover.layer.width/2,-cover.layer.height/2)
+  pen.globalAlpha=1
+ }
+ function layout(bounds){
+  const b=button.getBoundingClientRect(),W=b.width,H=b.height
+  if(!W||!home)return
+  const scale=Math.min(2.25,devicePixelRatio||1,2400/Math.max(w,h))
+  box={W,H,scale,x:active?b.left-bounds.left:W*.28,y:active?b.top-bounds.top:H*.24}
+  const cw=Math.round((active?w:1.56*W)*scale),ch=Math.round((active?h:1.48*H)*scale)
+  if(canvas.width!==cw)canvas.width=cw
+  if(canvas.height!==ch)canvas.height=ch
+  phase=-1
+  resize()
  }
  function resize(){
-  if(!button.offsetWidth||images.some(im=>!im.naturalWidth))return
-  const scale=Math.min(2.5,devicePixelRatio||1,1480/button.offsetWidth)
-  const w=Math.round(button.offsetWidth*scale)
-  if(w===prev&&stock.length)return
-  prev=w
-  canvas.width=Math.round(1.56*w);canvas.height=Math.round(1.48*button.offsetHeight*scale)
-  stock=[tile(images[0],.66*w,'#53443334',.052,-.038,-.057),tile(images[1],w,'#373e8236',.055,.038,.064)]
+  if(!decoded||!home||!box)return
+  const size=Math.round(box.W*box.scale),filmSize=Math.round(Math.max(active?rec.s:0,ratio*box.W)*box.scale)
+  const key=size+'-'+filmSize
+  if(prev!==key){
+   prev=key
+   stock={sheet:makeSheet(filmSize),cover:makeGel(size)}
+  }
+  if(active)film.style.opacity=0
   draw()
  }
  function step(now){
   id=0
-  const t=reduced.matches?1:clamp((now-start)/720)
+  const t=reduced.matches?1:clamp((now-start)/520)
   progress=lerp(from,target,1-(1-t)**4*(1+4*t))
   draw()
   if(t<1)id=requestAnimationFrame(step)
  }
  function move(value,animate){
-  if(value===target)return
+  if(value===target&&animate)return
   if(id)cancelAnimationFrame(id)
   id=0;target=value
   if(!animate||reduced.matches){progress=value;draw();return}
   from=progress;start=performance.now();id=requestAnimationFrame(step)
  }
- button.onclick=()=>{
-  manual=true;open=!open;hover=false
+ function setOpen(value){
+  manual=true;open=value;hover=false
   button.setAttribute('aria-pressed',String(open))
   move(open?1:0,true)
  }
+ button.onclick=e=>{
+  if(e.detail&&dragged){dragged=false;return}
+  setOpen(!open)
+ }
  button.onpointerenter=e=>{
   if(!manual&&e.pointerType==='mouse'&&hand.matches&&!reduced.matches&&progress<.08){
-   hover=true;move(.17,true)
+   hover=true;move(.12,true)
   }
  }
- button.onpointerleave=()=>{if(hover){hover=false;move(0,true)}}
- // Wait for fully decoded pixels before caching the shadow. WebKit reports
- // naturalWidth earlier, even when drawImage would still return empty pixels.
- Promise.all(images.map(im=>im.decode())).then(()=>{
-  new ResizeObserver(resize).observe(button)
+ button.onpointerleave=()=>{if(hover&&!grab){hover=false;move(0,true)}}
+ button.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||!box)return
+  dragged=false
+  grab={x:e.clientX,y:e.clientY,id:e.pointerId,at:progress}
+  button.setPointerCapture(e.pointerId)
+ }
+ button.onpointermove=e=>{
+  if(!grab||grab.id!==e.pointerId)return
+  const dx=grab.x-e.clientX,dy=grab.y-e.clientY
+  if(!dragged&&Math.hypot(dx,dy)<6)return
+  dragged=true;manual=true;hover=false
+  const distance=e.pointerType==='touch'?dx:dy+.55*dx
+  move(clamp(grab.at+distance/(.32*box.W)),false)
+ }
+ function finish(e){
+  if(!grab||grab.id!==e.pointerId)return
+  grab=null
+  if(dragged)setOpen(e.type==='pointercancel'?open:progress>.5)
+ }
+ button.onpointerup=button.onpointercancel=button.onlostpointercapture=finish
+ // WebKit may set complete and naturalWidth before drawImage has pixels.
+ // Do not cache empty tiles when layout runs ahead of image decoding.
+ function startDrawing(){
+  if(decoded)return
+  decoded=true
   resize()
- }).catch(()=>{
-  // Some embedded browsers reject decode() even when onload succeeds.
-  const fallback=()=>{if(images.every(im=>im.complete&&im.naturalWidth)){new ResizeObserver(resize).observe(button);resize()}}
-  for(const im of images)im.addEventListener('load',fallback,{once:true})
-  fallback()
+ }
+ Promise.all(images.map(im=>im.decode())).then(startDrawing).catch(()=>{
+  const loaded=()=>{if(images.every(im=>im.complete&&im.naturalWidth))requestAnimationFrame(startDrawing)}
+  for(const im of images)im.addEventListener('load',loaded,{once:true})
+  loaded()
  })
- return part=>{if(!manual&&!hover)move(reduced.matches?0:1-part,false)}
+ function frame(t,settled){
+  if(!box)return
+  if(active){
+   if(!stock)film.style.opacity=ease(3.54,3.87,t)
+   if(phase===t||phase>=5.735&&t>=5.735)return
+   const was=phase
+   phase=t
+   if(t<=5.04&&(manual||hover||progress||id||grab)){
+    manual=hover=open=dragged=false;grab=null
+    button.setAttribute('aria-pressed','false')
+    move(0,false)
+   }
+   if(t<3.54){
+    if(was>=3.54){pen.resetTransform();pen.clearRect(0,0,canvas.width,canvas.height)}
+    return
+   }
+   draw()
+  }else{
+   const next=reduced.matches?0:1-settled
+   if(!manual&&!hover&&(phase<0||rest!==next))move(next,false)
+   rest=next;phase=0
+  }
+ }
+ return {layout,frame}
 })()
 
 const surface=[hero1,hero2].map(node=>{
@@ -892,18 +1050,23 @@ function metrics(){
  active=!reduced.matches&&innerHeight>=580&&(innerWidth<=760||innerWidth>=850||innerHeight>=715)&&!!ctx&&innerHeight>=innerWidth*.385
  if(innerHeight<630&&innerWidth<370)active=false
  document.documentElement.classList.toggle('reel',active)
- for(const el of [lead,type,hero1,hero2,micro,micro.lastElementChild,film,question,tipQuestion])el.style.transform=''
+ for(const el of [lead,type,hero1,hero2,micro,micro.lastElementChild,film,question,tipQuestion,gel.lastElementChild])el.style.transform=''
  let bounds=field.getBoundingClientRect(),title=spark.getBoundingClientRect(),obj=film.getBoundingClientRect()
  w=bounds.width;h=bounds.height;dpr=Math.min(devicePixelRatio||1,2.25)
  if(!w||!h)return
  lastState=-1
- if(active&&[micro,question,tipQuestion].some(el=>el.scrollHeight>h+2)){
+ const fits=el=>{
+  const r=el.getBoundingClientRect()
+  return r.top>=bounds.top-2&&r.bottom<=bounds.bottom+2
+ }
+ if(active&&([micro,question,tipQuestion].some(el=>el.scrollHeight>h+2)||!fits(gel.firstElementChild)||!fits(gel.lastElementChild))){
   document.documentElement.classList.remove('reel');active=false
   bounds=field.getBoundingClientRect();w=bounds.width;h=bounds.height
  }
  field.width=Math.round(w*dpr);field.height=Math.round(h*dpr)
  center={x:title.left+title.width/2-bounds.left,y:title.top+title.height/2-bounds.top,side:title.width}
  rec={x:obj.left-bounds.left,y:obj.top-bounds.top,s:obj.width}
+ paintGel.layout(bounds)
  let cols=w<720?26:50,rows=650/cols
  const dx=w/cols
  const textBottom=Math.max(...[question,tipQuestion].map(q=>q.lastElementChild.getBoundingClientRect().bottom-bounds.top))
@@ -921,7 +1084,7 @@ function metrics(){
  by=bounds.top+scrollY;gy=gel.getBoundingClientRect().top+scrollY;ky=kit.getBoundingClientRect().top+scrollY
  sequenceHeight=chapter.offsetHeight
  const locationOf=el=>el.getBoundingClientRect().top+scrollY-navH
- times={why:active?Math.round(h*1.20):locationOf(question),'tips-in-use':active?Math.round(h*2.08):locationOf(tipQuestion),microtips:active?Math.round(sequenceHeight-h):locationOf(micro),copper:gy-navH,box:ky-navH}
+ times={why:active?Math.round(h*1.20):locationOf(question),'tips-in-use':active?Math.round(h*2.08):locationOf(tipQuestion),microtips:active?Math.round(h*4.02):locationOf(micro),copper:active?Math.round(sequenceHeight-h):gy-navH,box:ky-navH}
  pointer.x=pointer.tx=.5*w;pointer.y=pointer.ty=grid.mid
  ready=true;paint(performance.now());wake()
 }
@@ -1089,10 +1252,12 @@ function compose(t){
  const intro=ease(.365,.675,t),change=ease(1.324,1.527,t),next=ease(1.506,1.703,t),leave=ease(2.34,2.678,t)
  visible(question,intro*(1-change));up(question,h*((1-intro)*.033-change*.027));enable(question,t>.4&&t<1.51)
  visible(tipQuestion,next*(1-leave));up(tipQuestion,h*((1-next)*.032-leave*.022));enable(tipQuestion,t>1.51&&t<2.6)
- const text=ease(3.127,3.44,t),pic=ease(3.54,3.87,t)
- visible(micro,1);enable(micro,t>3.242)
- visible(film,pic)
- visible(micro.lastElementChild,text);up(micro.lastElementChild,25*(1-text))
+ const text=ease(3.127,3.44,t),away=ease(4.12,4.43,t),second=ease(4.72,5.10,t)
+ visible(micro,1);enable(micro,t>3.242&&t<4.43)
+ visible(micro.lastElementChild,text*(1-away));up(micro.lastElementChild,25*(1-text)-h*.082*away)
+ visible(gel,t>=3.54?1:0);enable(gel,t>5.05)
+ enable(gel.firstElementChild,t>=5.73)
+ visible(gel.lastElementChild,second);up(gel.lastElementChild,h*.09*(1-second))
 }
 
 function paint(now){
@@ -1103,7 +1268,7 @@ function paint(now){
  const playing=active&&!reduced.matches&&!scope.open&&!document.hidden
  const waveInView=active&&t>.6&&t<2.588, staticFrame=!active&&lastState!==-2
  if(staticFrame){
-  for(const el of [lead,micro,question,tipQuestion,type,hero1,hero2,down,film,micro.lastElementChild]){
+  for(const el of [lead,micro,question,tipQuestion,type,hero1,hero2,down,film,micro.lastElementChild,gel,gel.firstElementChild,gel.lastElementChild]){
    el.removeAttribute('style');el.inert=false
   }
   lastState=-2
@@ -1114,7 +1279,7 @@ function paint(now){
  if((active&&t<=3.89)||staticFrame)draw(t,dt,now)
  else if(active&&lastT<=3.89){ctx.resetTransform();ctx.clearRect(0,0,field.width,field.height)}
  lastT=t
- paintGel(ease(gy-innerHeight*.68,gy-navH-25,pos))
+ paintGel.frame(t,ease(gy-innerHeight*.68,gy-navH-25,pos))
  if(flowing)wake()
 }
 function wake(){
@@ -1458,7 +1623,7 @@ function models(canvas,stage){
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
  gl.useProgram(program)
  const backdrop=gl.getUniformLocation(program,'backdrop')
- if(stage.classList.contains('obpouches'))gl.uniform3f(backdrop,1,246/255,231/255)
+ if(!stage.classList.contains('packshot'))gl.uniform3f(backdrop,1,246/255,231/255)
  else gl.uniform3f(backdrop,193/255,202/255,241/255)
  const [rot,proj,foil,tint]=['rotation','projection','foil','tint'].map(name=>gl.getUniformLocation(program,name))
  const anis=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -1635,7 +1800,7 @@ function mount(stage){
   initial=true
   warm(stage)
   Promise.all(Array.from(stage.querySelectorAll('img')).map(im=>im.decode())).then(()=>{
-   if(!solo)render=models(canvas,stage)
+   render=models(canvas,stage)
    request()
   }).catch(e=>{console.warn('3D fallback',e.message);request()})
  }
