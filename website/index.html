@@ -1782,7 +1782,7 @@ function mount(stage){
  const solo=stage.classList.contains('jointurn'),pair=stage.classList.contains('obpouches')
  const canvas=stage.querySelector('canvas')
  let turnTime=0
- let render=null,awake=false,initial=false,frame=0,last=0,time=0,slot=null,gesture=null,level=0,largest=0
+ let render=null,awake=false,initial=false,frame=0,last=0,slot=null,gesture=null,level=0,largest=0
  const pointers=new Map(),PI=Math.PI
  const limits=(v,a,b)=>Math.max(a,Math.min(b,v))
  const pieces=Array.from(stage.querySelectorAll('.piece')).map(el=>{
@@ -1793,7 +1793,7 @@ function mount(stage){
   const pitch=[.17,-.09,.11][index]
   const roll=pair ? (index===1 ? .084 : -.095) : [.037,.13,-.12][index]
   return {el,index,shade,yaw,pitch,roll,initialYaw:yaw,initialPitch:pitch,turn:0,alignment:0,
-   spin:0,until:0,zoom:0,rect:null,faces:[...el.querySelectorAll('.obface,.foilside')]}
+   spin:0,until:0,zoom:0,drift:0,glide:1,rect:null,faces:[...el.querySelectorAll('.obface,.foilside')]}
  })
  function ensure(){
   if(initial)return
@@ -1839,7 +1839,6 @@ function mount(stage){
   const dt=last?limits((now-last)*.001,.001,.06):.017
   if(last&&run&&!gesture&&dt<.021&&Math.abs(largest-level)<.0005){request();return}
   last=now
-  if(run)time+=dt
   // On Directions only one pouch turns at a time. Hold the sequence during inspection.
   const touring=pair&&run&&!slot&&!gesture&&pieces.every(p=>now>=p.until)
   if(touring)turnTime=(turnTime+dt)%22
@@ -1858,12 +1857,17 @@ function mount(stage){
    const manual=gesture?.p===p,canFloat=run&&!manual
    const side=i===1?-1:1,dim=Math.max(0,largest-z),phase=i*2.4
    if(canFloat&&Math.abs(p.spin)>.003){p.yaw+=p.spin*dt;p.spin*=Math.exp(-dt*5.8)}
-   if(canFloat&&!i&&!slot){
-    const speed=.183-.096*Math.cos(p.yaw)
-    p.yaw+=dt*speed*ease(p.until,p.until+1250,now)
+   // Pause only the piece being held. Its own clock resumes at the same pose.
+   if(manual)p.glide=0
+   else if(run){
+    p.glide=Math.min(1,p.glide+dt*2.6)
+    p.drift+=dt*ease(0,1,p.glide)
    }
-   const a=reduced.matches?0:time
-   const float=1-Math.min(1,z)
+   if(canFloat&&!i&&p!==slot){
+    const speed=.183-.096*Math.cos(p.yaw)
+    p.yaw+=dt*speed*(1-.60*dim)*ease(p.until,p.until+1250,now)
+   }
+   const a=p.drift,focus=Math.min(1,z),motion=reduced.matches?0:1
    if(pair){
     const start=1.9+(i-1)*11
     p.turn=reduced.matches?0:-side*2*PI*ease(start,start+7.6,turnTime)
@@ -1874,16 +1878,18 @@ function mount(stage){
      p.pitch+=restore*(p.initialPitch-p.pitch)
     }
    }
-   const yaw=p.yaw+p.turn+p.alignment*(1-float)+(i?Math.sin(.49*a+phase)*.142*float:0)
-   const pitch=p.pitch-z*p.initialPitch*.8+(.037*Math.sin(a*.47+phase))*float
-   const roll=p.roll*(1-z*.94)+.026*Math.sin(.44*a+phase)*float
+   // Keep the chosen face readable up close. The slower sway continues
+   // around the angle left by the hand, without resuming a full revolution.
+   const yaw=p.yaw+p.turn+p.alignment*focus+motion*lerp(i?.142:0,.096,focus)*Math.sin(.55*a+phase)
+   const pitch=p.pitch-z*p.initialPitch*.8+motion*lerp(.037,.032,focus)*Math.sin(.67*a+.76*phase)
+   const roll=p.roll*(1-z*.94)+motion*lerp(.026,.017,focus)*Math.sin(.43*a+.91*phase)
    const base=pair ? .43 : solo ? .53 : i ? .305 : .445
    const maxWidth=pair ? .745*H/W : Math.min(.84,Math.max(base*1.11,H/W*.715))
    const width=lerp(base,maxWidth,z)*(1-.32*dim)
    const spacing=pair ? .26+.104*dim : .322+.074*dim
    const x=lerp(i ? .5+side*spacing : .5,.5,z)
    const restY=lerp(pair ? (i===1 ? .43 : .53) : [.483,.4,.564][i],.495,z)
-   const y=restY+(pair ? .021 : .013)*Math.sin(.87*a+phase)*float
+   const y=restY+motion*lerp(pair ? .021 : .013,.011,focus)*Math.sin(.87*a+phase)
    const size=width*W
    const stack=z>.009?4:i===0?3:i
    const projected=Math.max(.24,Math.abs(Math.cos(yaw))+(i?.092:.165)*Math.abs(Math.sin(yaw)))
@@ -1899,7 +1905,7 @@ function mount(stage){
    render(views,W,H)
    if(!stage.classList.contains('drawn'))stage.classList.add('drawn')
   }else for(const view of views)fallback(view)
-  if((run&&!slot)||settling||(run&&pieces.some(p=>Math.abs(p.spin)>.003)))request()
+  if(run||settling)request()
  }
  // Preserve native vertical page scrolling while following a horizontal drag.
  const distance=()=>{const [a,b]=[...pointers.values()];return Math.hypot(b.x-a.x,b.y-a.y)}
