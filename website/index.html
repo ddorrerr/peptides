@@ -883,8 +883,8 @@ const paintGel=(()=>{
   // more slowly over the film and reverse along the same path on scroll up.
   const above=active?1-ease(5.04,5.395,phase):0
   const k=active?lerp(1,progress,ease(5.31,5.735,phase)):progress
-  const lift=Math.min(.37*W,y+.2*H-24)
-  const gx=x+.5*W-Math.min(.135*W,Math.max(0,x-.04*W-19))*k
+  const lift=Math.min(.37*W,box.top+.2*H-24)
+  const gx=x+.5*W-Math.min(.135*W,Math.max(0,box.left-.04*W-19))*k
   const gy=y+.20*H+.50*cover.height*W/cover.size-lift*k-(y+.68*W-lift)*above
   pen.setTransform(scale,0,0,scale,gx*scale,gy*scale)
   pen.rotate(.085*k-.21*above)
@@ -898,7 +898,10 @@ const paintGel=(()=>{
   const b=button.getBoundingClientRect(),W=b.width,H=b.height
   if(!W||!home)return
   const scale=Math.min(2.25,devicePixelRatio||1,2400/Math.max(w,h))
-  box={W,H,scale,x:active?b.left-bounds.left:W*.28,y:active?b.top-bounds.top:H*.24}
+  // The padded static canvas can extend beyond the viewport. Limit the lift
+  // by the space on the page, independently of the drawing coordinates.
+  const left=b.left-bounds.left,top=b.top-(active?bounds:gel.getBoundingClientRect()).top
+  box={W,H,scale,left,top,x:active?left:W*.28,y:active?top:H*.24}
   const cw=Math.round((active?w:1.56*W)*scale),ch=Math.round((active?h:1.48*H)*scale)
   if(canvas.width!==cw)canvas.width=cw
   if(canvas.height!==ch)canvas.height=ch
