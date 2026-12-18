@@ -261,10 +261,9 @@ function mount(stage){
  // Keep the camera, focus and each pack’s orientation when the print changes.
  const picker=document.querySelector('.picker')
  function selectPair(){
-  const choice=picker.querySelector('input:checked').value
+  const color=picker.querySelector('input:checked').value
   for(const p of pieces){
    if(!p.index)continue
-   const color=choice==='mixed'?(p.index===1?'cream':'blue'):choice
    for(const im of p.el.querySelectorAll('[data-color]'))im.hidden=im.dataset.color!==color
   }
   request()
