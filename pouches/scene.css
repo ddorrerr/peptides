@@ -1,0 +1,58 @@
+/* The same display space supports both the mesh and the CSS fallback. */
+:root{--paper:#fff6e7;--iris:#414da8;--ground:#f1efea;background:var(--ground)}
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+main{position:fixed;inset:0;display:grid;place-items:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+main:active,main:active .piece{cursor:grabbing}
+.packshot{width:min(77vw,111vh);width:min(77vw,111dvh);aspect-ratio:1.19}
+img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.solobox{position:relative;aspect-ratio:115/165;container-type:inline-size}
+.obpersp{position:absolute;inset:0}
+.obcube{width:100%;height:100%;position:absolute;inset:0;perspective:600cqw;perspective-origin:50% 42%}
+.carton{--orbit:rotateX(-13deg) rotateY(-22deg)}
+.obface{position:absolute;inset:0;background:var(--paper);-webkit-backface-visibility:hidden;backface-visibility:hidden;outline:1px solid transparent}
+.obface img{display:block;width:100%;height:100%;pointer-events:none}
+.f-front{transform:var(--orbit) translateZ(8.255cqw)}
+.f-back{transform:var(--orbit) rotateY(180deg) translateZ(8.255cqw)}
+.f-steps,.f-left{width:16.52%;left:41.74%;background:var(--iris)}
+.f-steps{transform:var(--orbit) rotateY(90deg) translateZ(49.97cqw)}
+.f-left{transform:var(--orbit) rotateY(-90deg) translateZ(49.97cqw)}
+.f-top,.f-bottom{top:44.24%;height:11.52%}
+.f-top{transform:var(--orbit) rotateX(90deg) translateZ(71.71cqw)}
+.f-bottom{transform:var(--orbit) rotateX(-90deg) translateZ(71.71cqw)}
+.obface img{object-fit:fill}
+.obface:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 .7px #48260a2a}
+.f-steps:after,.f-left:after{background:#1211391c}
+.f-top:after{background:#ffffff54}
+.display{position:relative;isolation:isolate;user-select:none;-webkit-user-select:none}
+.display canvas{position:absolute;left:-13%;top:-12%;width:126%;height:124%;display:block;pointer-events:none}
+.display .piece{position:absolute;cursor:grab;touch-action:none;outline-offset:5px;left:50%;top:49%;width:44%;aspect-ratio:115/165;transform:translate(-50%,-50%);z-index:2;-webkit-touch-callout:none}
+.display .piece:active{cursor:grabbing}
+.display .piece>*{pointer-events:none}
+.display .piece:focus-visible{outline:2px solid var(--iris)}
+.display .pouch:focus-visible{clip-path:none!important;border-radius:5.5%/3.78%}
+.display .pouch{width:31%;left:17%;z-index:1;aspect-ratio:110/160;perspective:1400px}
+.display .foilB{left:83%}
+.display .foilside{position:absolute;inset:0;overflow:hidden;border-radius:5.2%/3.55%;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,100% 9.25%,98.1% 10.55%,100% 11.9%,100% 100%,0 100%,0 11.9%,1.9% 10.55%,0 9.25%);transform:var(--pose,rotateY(0deg)) translateZ(1.2px)}
+.foilside.verso{transform:var(--pose,rotateY(0deg)) rotateY(180deg) translateZ(1.2px)}
+.display .solobox{width:100%;height:100%}
+.display .solobox,.display .foilside{transition:opacity .26s}
+.display.drawn :is(.solobox,.foilside){display:none}
+.display .shade{position:absolute;pointer-events:none;z-index:-1;width:45%;height:12%;transform:translate(-50%,-50%);background:radial-gradient(ellipse closest-side,rgba(36,37,82,.23),rgba(42,43,81,.115) 43%,rgba(57,58,95,0))}
+.display:not(.drawn) .piece{clip-path:none!important}
+.display:not(.drawn) .shade:not([style]){display:none}
+.display .piece:not([style]) :is(.f-back,.f-left,.f-bottom,.verso){visibility:hidden}
+
+.display .foilside{box-shadow:inset 0 0 0 1px #161c4924,inset 4px 4px 12px #ffffff18,inset -5px -4px 15px #28316924}
+.display .foilside:after{content:'';position:absolute;inset:5% 6%;box-shadow:0 1px 5px #1a21472b,inset 1px 3px 6px #ffffff24;border-radius:7%}
+.display .piece:focus-visible{outline:2px solid #270f10;clip-path:none!important}
+.display .shade{will-change:transform}
+@media (max-aspect-ratio:4/5) {
+ .packshot{width:min(92vw,57vh);width:min(92vw,57dvh);aspect-ratio:1/1.68}
+ .display .carton{width:48%;top:26%}
+ .display .pouch{width:41%;left:25%;top:72%}
+ .display .foilB{left:75%;top:74%}
+ .display .shade{height:5.3%}
+}
+@media (prefers-reduced-motion:reduce){.display .solobox,.display .foilside{transition:none}}
