@@ -84,11 +84,12 @@ function models(canvas,stage){
  gl.uniform3f(backdrop,241/255,239/255,234/255)
  const [rot,proj,foil,tint]=['rotation','projection','foil','tint'].map(name=>gl.getUniformLocation(program,name))
  const anis=gl.getExtension('EXT_texture_filter_anisotropic')
- function texture(name){
+ function texture(name,color){
   const tx=gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D,tx)
   if(name){
-   const src=stage.querySelector('[data-art="'+name+'"]')
+   const match=color?'[data-color="'+color+'"]':''
+   const src=stage.querySelector('[data-art="'+name+'"]'+match)
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)
   }else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,246,231,255]))
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
@@ -206,7 +207,14 @@ function models(canvas,stage){
    pouchGeometry=[1,-1].map(side=>mesh(cols,rows,pouchFace(side),outline))
   }
   const faces=pouchGeometry.map(upload)
-  for(const label of ['A','B'])all.push(faces.map((part,i)=>({...part,tex:texture((i?'sachet':'pouch')+label)})))
+  for(const label of ['A','B']){
+   all.push(faces.map((part,i)=>{
+    const key=(i?'sachet':'pouch')+label
+    const cream=texture(key,'cream'),blue=texture(key,'blue')
+    const creamArt=stage.querySelector('[data-art="'+key+'"][data-color="cream"]')
+    return {...part,get tex(){return creamArt.hidden?blue:cream}}
+   }))
+  }
  }
  gl.enable(gl.DEPTH_TEST)
  gl.enable(gl.CULL_FACE)
@@ -250,6 +258,19 @@ function mount(stage){
  function request(){
   if(!frame&&!document.hidden)frame=requestAnimationFrame(draw)
  }
+ // Keep the camera, focus and each pack’s orientation when the print changes.
+ const picker=document.querySelector('.picker')
+ function selectPair(){
+  const choice=picker.querySelector('input:checked').value
+  for(const p of pieces){
+   if(!p.index)continue
+   const color=choice==='mixed'?(p.index===1?'cream':'blue'):choice
+   for(const im of p.el.querySelectorAll('[data-color]'))im.hidden=im.dataset.color!==color
+  }
+  request()
+ }
+ picker.addEventListener('change',selectPair)
+ selectPair()
  async function prepare(){
   try{
    await Promise.all([...stage.querySelectorAll('img')].map(im=>im.decode()))

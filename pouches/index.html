@@ -1,23 +1,37 @@
 <!doctype html>
-<html lang="en" class="blue">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Peptides on Peptides · Blue · Optimal Beauty</title>
+  <title>Peptides on Peptides · Optimal Beauty</title>
   <meta name="theme-color" content="#F1EFEA">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <link rel="icon" href="../mark.svg">
-  <link rel="stylesheet" href="scene.css">
-  <script src="scene.js" defer></script>
+  <link rel="stylesheet" href="scene.css?v=3">
+  <script src="scene.js?v=3" defer></script>
 </head>
 <body>
   <main aria-label="Peptides on Peptides. Drag the background to rotate all three packs.">
     <div class="display packshot"><canvas aria-hidden="true"></canvas>
     <div class="piece carton" role="button" aria-pressed="false" tabindex="0" aria-label="Rotate the Peptides on Peptides box. Drag or use arrow keys. Tap for a closer view."><div class="solobox"><div class="obpersp"><div class="obcube" aria-hidden="true"><div class="obface f-front"><img draggable="false" data-art="front" src="art/front.webp" fetchpriority="high" alt=""></div><div class="obface f-steps"><img draggable="false" data-art="steps" src="art/steps.webp" fetchpriority="auto" alt=""></div><div class="obface f-back"><img draggable="false" data-art="back" src="art/back.webp" fetchpriority="auto" alt=""></div><div class="obface f-left"><img draggable="false" data-art="left" src="art/left.webp" fetchpriority="auto" alt=""></div><div class="obface f-top"><img draggable="false" data-art="top" src="art/top.webp" fetchpriority="auto" alt=""></div><div class="obface f-bottom"></div></div></div></div></div>
-    <div class="piece pouch foilA" role="button" aria-pressed="false" tabindex="0" aria-label="Rotate the Step 01 pouch. Drag or use arrow keys. Tap for a closer view."><div class="foilside"><img draggable="false" data-art="pouchA" src="art/blue1.webp" fetchpriority="high" alt=""></div><div class="foilside verso"><img draggable="false" data-art="sachetA" src="art/blue1-back.webp" fetchpriority="auto" alt=""></div></div>
-    <div class="piece pouch foilB" role="button" aria-pressed="false" tabindex="0" aria-label="Rotate the Step 02 pouch. Drag or use arrow keys. Tap for a closer view."><div class="foilside"><img draggable="false" data-art="pouchB" src="art/blue2.webp" fetchpriority="high" alt=""></div><div class="foilside verso"><img draggable="false" data-art="sachetB" src="art/blue2-back.webp" fetchpriority="auto" alt=""></div></div></div>
+    <div class="piece pouch foilA" role="button" aria-pressed="false" tabindex="0" aria-label="Rotate the Step 01 pouch. Drag or use arrow keys. Tap for a closer view."><div class="foilside"><img draggable="false" data-color="cream" data-art="pouchA" src="art/cream1.webp" fetchpriority="high" alt=""><img draggable="false" hidden data-color="blue" data-art="pouchA" src="art/blue1.webp" fetchpriority="auto" alt=""></div><div class="foilside verso"><img draggable="false" data-color="cream" data-art="sachetA" src="art/cream1-back.webp" fetchpriority="auto" alt=""><img draggable="false" hidden data-color="blue" data-art="sachetA" src="art/blue1-back.webp" fetchpriority="auto" alt=""></div></div>
+    <div class="piece pouch foilB" role="button" aria-pressed="false" tabindex="0" aria-label="Rotate the Step 02 pouch. Drag or use arrow keys. Tap for a closer view."><div class="foilside"><img draggable="false" data-color="cream" data-art="pouchB" src="art/cream2.webp" fetchpriority="high" alt=""><img draggable="false" hidden data-color="blue" data-art="pouchB" src="art/blue2.webp" fetchpriority="auto" alt=""></div><div class="foilside verso"><img draggable="false" data-color="cream" data-art="sachetB" src="art/cream2-back.webp" fetchpriority="auto" alt=""><img draggable="false" hidden data-color="blue" data-art="sachetB" src="art/blue2-back.webp" fetchpriority="auto" alt=""></div></div></div>
   </main>
+  <div class="picker" role="radiogroup" aria-label="Pouch colours">
+    <label>
+      <input type="radio" name="pair" value="cream" aria-label="Both pouches cream" checked autocomplete="off">
+      <span class="sample" aria-hidden="true"><i></i><i></i></span>
+    </label>
+    <label>
+      <input type="radio" name="pair" value="blue" aria-label="Both pouches blue" autocomplete="off">
+      <span class="sample" aria-hidden="true"><i class="navy"></i><i class="navy"></i></span>
+    </label>
+    <label>
+      <input type="radio" name="pair" value="mixed" aria-label="Step 01 cream and Step 02 blue" autocomplete="off">
+      <span class="sample" aria-hidden="true"><i></i><i class="navy"></i></span>
+    </label>
+  </div>
 </body>
 </html>
