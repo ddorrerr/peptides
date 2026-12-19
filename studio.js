@@ -120,7 +120,7 @@ function zoomed(big){
 }
 function panel(){
  detail.alt='Step 0'+product+' label '+(viewIndex?'back':'front');
- detail.src='label'+product+(viewIndex?'r':'')+'.png';
+ detail.src='label'+product+(viewIndex?'r.png?v=wa1':'.png');
  by('other').textContent=viewIndex?'See front':'See back';
  if(!inspect.open)inspect.showModal();zoomed(false);
 }
